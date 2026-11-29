@@ -36,6 +36,8 @@ export const syncSubscription = createServerFn({ method: "POST" }).inputValidato
   if (error) throw new Error("لم تكتمل المزامنة؛ أعد المحاولة بعد تحديث اللوحة"); return { count: rows.length };
 });
 export const getSubscriptionItems = createServerFn({ method: "GET" }).inputValidator(z.object({ kind: kindSchema, parent: z.string().regex(/^\d*$/).default("") })).handler(async ({ data }) => {
+  const { requireSmartSession } = await import("./smart-session.server");
+  await requireSmartSession();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const rows = []; for (let offset = 0; offset < 20000; offset += 1000) {
     const { data: page, error } = await supabaseAdmin.from("xtream_items").select("id,remote_id,name,category,season,episode,position").eq("kind", data.kind).eq("parent_id", data.parent).eq("deleted", false).eq("hidden", false).order("position").order("id").range(offset, offset + 999);

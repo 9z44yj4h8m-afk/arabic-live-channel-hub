@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { playbackFailureResponse, relayMediaBody } from "@/lib/xtream-playback";
 export const Route = createFileRoute("/api/public/xtream")({ staticData: { sitemap: false }, server: { handlers: { GET: async ({ request }) => {
   try {
+    const { hasSmartSession } = await import("@/lib/smart-session.server");
+    if (!await hasSmartSession()) return Response.json({ available: false, message: "أدخل كلمة المرور لفتح سمارت" }, { status: 401, headers: { "Cache-Control": "no-store" } });
     const { connection, encrypt, decrypt } = await import("@/lib/xtream.server");
     const { credentials, db } = await connection(); const params = new URL(request.url).searchParams;
     let url: URL;
