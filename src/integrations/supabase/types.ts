@@ -20,6 +20,7 @@ export type Database = {
           label: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           label: string
@@ -34,21 +35,22 @@ export type Database = {
       }
       channel_catalog_entries: {
         Row: {
-          channel: Json
+          channel: NonNullable<Json>
           deleted: boolean
           hidden: boolean
           id: string
           position: number
         }
+        ComputedFields: never
         Insert: {
-          channel: Json
+          channel: NonNullable<Json>
           deleted?: boolean
           hidden?: boolean
           id: string
           position: number
         }
         Update: {
-          channel?: Json
+          channel?: NonNullable<Json>
           deleted?: boolean
           hidden?: boolean
           id?: string
@@ -62,6 +64,7 @@ export type Database = {
           revision: number
           sections: Json | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           revision?: number
@@ -76,19 +79,20 @@ export type Database = {
       }
       site_design_settings: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           id: string
           revision: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          config: Json
+          config: NonNullable<Json>
           id: string
           revision?: number
           updated_at?: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           id?: string
           revision?: number
           updated_at?: string
@@ -101,6 +105,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -120,6 +125,7 @@ export type Database = {
           revision: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           encrypted_credentials: string
           id?: number
@@ -150,6 +156,7 @@ export type Database = {
           season: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           deleted?: boolean
